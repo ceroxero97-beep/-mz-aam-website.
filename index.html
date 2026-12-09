@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mz Aam | Galaxy Links</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:25px 15px;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ background:
+ radial-gradient(circle at 15% 15%,#49357d,transparent 35%),
+ radial-gradient(circle at 85% 70%,#164d7d,transparent 40%),
+ linear-gradient(140deg,#050719,#11112f,#08091d);
+ background-attachment:fixed;
+}
+
+.page{
+ display:none;
+ max-width:600px;
+ margin:auto;
+ min-height:95vh;
+}
+
+.active{display:block}
+
+header{
+ text-align:center;
+ padding:25px 0;
+}
+
+.profile{
+ width:120px;
+ height:120px;
+ border-radius:50%;
+ object-fit:cover;
+ border:3px solid #a99aff;
+ box-shadow:0 0 25px #8267ff;
+}
+
+h1{margin:14px 0 5px}
+
+.bio{
+ color:#d0cbea;
+ line-height:1.7;
+ font-size:14px;
+}
+
+.button{
+ display:block;
+ padding:16px;
+ margin:12px 0;
+ text-align:center;
+ text-decoration:none;
+ color:white;
+ background:#ffffff19;
+ border:1px solid #a99aff66;
+ border-radius:14px;
+ font-weight:bold;
+ cursor:pointer;
+ width:100%;
+}
+
+.button:hover{
+ background:#7655bb66;
+ transform:translateY(-2px);
+}
+
+.primary{
+ background:linear-gradient(100deg,#9675ff,#56bce9);
+ color:#100c27;
+ border:0;
+}
+
+.tiktok-btn{
+ background:linear-gradient(100deg,#252525,#555);
+ border:1px solid #777;
+}
+
+.back{
+ display:inline-block;
+ color:#c9baff;
+ padding:15px 0;
+ cursor:pointer;
+}
+
+h2{text-align:center}
+
+.search{
+ width:100%;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #a99aff77;
+ background:#ffffff17;
+ color:white;
+ outline:none;
+ margin:15px 0 20px;
+ font-size:15px;
+}
+
+.search::placeholder{color:#c2bedb}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+
+.product{
+ display:block;
+ text-decoration:none;
+ color:white;
+ background:#ffffff14;
+ border:1px solid #a99aff55;
+ border-radius:14px;
+ overflow:hidden;
+ transition:.2s;
+}
+
+.product:hover{
+ transform:translateY(-4px);
+ border-color:#a99aff;
+}
+
+.product img{
+ width:100%;
+ aspect-ratio:1;
+ object-fit:cover;
+ background:#242347;
+ display:block;
+}
+
+.info{padding:11px}
+
+.name{
+ font-size:14px;
+ font-weight:bold;
+ min-height:35px;
+}
+
+.price{
+ color:#c5aaff;
+ font-weight:bold;
+ margin:9px 0;
+}
+
+.buy{
+ display:block;
+ text-align:center;
+ padding:11px 5px;
+ border-radius:9px;
+ background:linear-gradient(100deg,#a78bfa,#72caff);
+ color:#100c27;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.empty{
+ text-align:center;
+ grid-column:1/-1;
+ padding:30px;
+ color:#bbb;
+}
+
+footer{
+ text-align:center;
+ color:#999;
+ font-size:12px;
+ padding:30px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BERANDA -->
+<section id="home" class="page active">
+
+<header>
+
+<img src="foto-profil.png"
+class="profile"
+alt="Foto Profil Mz Aam">
+
+<h1>Mz Aam</h1>
+
+<p class="bio">
+Welcome to my official website! 🌌<br>
+Tempat berbagi rekomendasi produk menarik,
+barang pilihan dan informasi terbaru.<br>
+Terima kasih sudah berkunjung!
+</p>
+
+</header>
+
+<button class="button primary"
+onclick="showPage('shop')">
+🛍️ SHOPEE AFFILIATE
+</button>
+
+<button class="button tiktok-btn"
+onclick="showPage('tiktok')">
+🎵 TIKTOK SHOP AFFILIATE
+</button>
+
+<a class="button"
+href="https://saweria.co/MZAamLangit"
+target="_blank">
+💜 SUPPORT ME - SAWERIA
+</a>
+
+<footer>
+© 2026 Mz Aam | All Rights Reserved
+</footer>
+
+</section>
+
+
+<!-- HALAMAN SHOPEE -->
+<section id="shop" class="page">
+
+<span class="back" onclick="showPage('home')">
+← Kembali ke Beranda
+</span>
+
+<h2>🛍️ SHOPEE COLLECTION</h2>
+
+<p class="bio" style="text-align:center">
+Temukan produk rekomendasi Mz Aam!
+</p>
+
+<input
+class="search"
+id="searchShopee"
+placeholder="🔍 Cari produk Shopee..."
+oninput="searchShopee()">
+
+<div class="products" id="shopeeList"></div>
+
+<footer>
+Mz Aam Shopee Affiliate
+</footer>
+
+</section>
+
+
+<!-- HALAMAN TIKTOK -->
+<section id="tiktok" class="page">
+
+<span class="back" onclick="showPage('home')">
+← Kembali ke Beranda
+</span>
+
+<h2>🎵 TIKTOK SHOP COLLECTION</h2>
+
+<p class="bio" style="text-align:center">
+Produk pilihan dan rekomendasi Mz Aam!
+</p>
+
+<input
+class="search"
+id="searchTikTok"
+placeholder="🔍 Cari produk TikTok..."
+oninput="searchTikTok()">
+
+<div class="products" id="tiktokList"></div>
+
+<footer>
+Mz Aam TikTok Affiliate
+</footer>
+
+</section>
+
+
+<script>
+
+// =================================
+// PRODUK SHOPEE
+// =================================
+
+const shopeeProducts = [
+
+{
+ name:"Headset Bluetooth",
+ price:"Rp45.000",
+ image:"",
+ link:"LINK_AFFILIATE_SHOPEE_1"
+},
+
+{
+ name:"Jam Tangan",
+ price:"Rp35.000",
+ image:"",
+ link:"LINK_AFFILIATE_SHOPEE_2"
+},
+
+{
+ name:"Tas Selempang",
+ price:"Rp55.000",
+ image:"",
+ link:"LINK_AFFILIATE_SHOPEE_3"
+},
+
+{
+ name:"Keyboard Gaming",
+ price:"Rp75.000",
+ image:"",
+ link:"LINK_AFFILIATE_SHOPEE_4"
+}
+
+];
+
+
+// =================================
+// PRODUK TIKTOK SHOP
+// =================================
+
+const tiktokProducts = [
+
+{
+ name:"Produk TikTok 1",
+ price:"Rp35.000",
+ image:"",
+ link:"LINK_AFFILIATE_TIKTOK_1"
+},
+
+{
+ name:"Produk TikTok 2",
+ price:"Rp50.000",
+ image:"",
+ link:"LINK_AFFILIATE_TIKTOK_2"
+},
+
+{
+ name:"Produk TikTok 3",
+ price:"Rp65.000",
+ image:"",
+ link:"LINK_AFFILIATE_TIKTOK_3"
+},
+
+{
+ name:"Produk TikTok 4",
+ price:"Rp75.000",
+ image:"",
+ link:"LINK_AFFILIATE_TIKTOK_4"
+}
+
+];
+
+
+// =================================
+// PINDAH HALAMAN
+// =================================
+
+function showPage(id){
+
+ document.querySelectorAll('.page')
+ .forEach(p=>p.classList.remove('active'));
+
+ document.getElementById(id)
+ .classList.add('active');
+
+ window.scrollTo(0,0);
+
+}
+
+
+// =================================
+// TAMPILKAN PRODUK
+// =================================
+
+function displayProducts(data,elementId){
+
+ const list=document.getElementById(elementId);
+ list.innerHTML="";
+
+ if(data.length===0){
+  list.innerHTML=
+  '<div class="empty">Produk tidak ditemukan 🔍</div>';
+  return;
+ }
+
+ data.forEach(p=>{
+
+  const card=document.createElement("a");
+  card.className="product";
+  card.href=p.link;
+  card.target="_blank";
+  card.rel="noopener";
+
+  const img=document.createElement("img");
+  img.src=p.image || 
+  "https://placehold.co/400x400/25204a/ffffff?text=Product";
+
+  img.alt=p.name;
+
+  img.onerror=()=>{
+   img.src="https://placehold.co/400x400/25204a/ffffff?text=Product";
+  };
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=p.name;
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=p.price;
+
+  const buy=document.createElement("div");
+  buy.className="buy";
+  buy.textContent="LIHAT PRODUK";
+
+  info.append(name,price,buy);
+  card.append(img,info);
+  list.append(card);
+
+ });
+
+}
+
+
+// =================================
+// PENCARIAN SHOPEE
+// =================================
+
+function searchShopee(){
+
+ const keyword=document
+ .getElementById("searchShopee")
+ .value.toLowerCase();
+
+ const result=shopeeProducts.filter(p=>
+  p.name.toLowerCase().includes(keyword)
+ );
+
+ displayProducts(result,"shopeeList");
+
+}
+
+
+// =================================
+// PENCARIAN TIKTOK
+// =================================
+
+function searchTikTok(){
+
+ const keyword=document
+ .getElementById("searchTikTok")
+ .value.toLowerCase();
+
+ const result=tiktokProducts.filter(p=>
+  p.name.toLowerCase().includes(keyword)
+ );
+
+ displayProducts(result,"tiktokList");
+
+}
+
+
+// TAMPILKAN PRODUK AWAL
+
+displayProducts(shopeeProducts,"shopeeList");
+
+displayProducts(tiktokProducts,"tiktokList");
+
+</script>
+
+</body>
+</html>
